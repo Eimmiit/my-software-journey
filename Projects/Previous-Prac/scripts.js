@@ -35,8 +35,209 @@
 // alert(`You are ${age} year old`);
 // confirm()//True or false
 
-// Number Conversion
-let apples = "2";
-let oranges = "3";
+// // Number Conversion
+// let apples = "2";
+// let oranges = "3";
 
-alert( +apples + +oranges );
+// alert( +apples + +oranges );
+
+// Practice Exercise 1
+// students record
+// const students = [
+//     { id: 1, name: "John", score: 75 },
+//     { id: 2, name: "Mary", score: 90 },
+//     { id: 3, name: "David", score: 45 },
+//     { id: 4, name: "Sarah", score: 85 }
+// ];
+// let extractAllStudents = students.map(function(student){
+//     return student.name;
+// });
+// console.log(extractAllStudents);
+// let highestScores = students.filter(function(student){
+//     return student.score >= 70;
+// });
+// console.log(highestScores);
+// let findByID = students.find(function(student){
+//     return student.id === 3;
+// });
+// console.log(findByID);
+// let calculateAllScore = students.reduce(function(count, student){
+//     return student.score + count;
+
+// },0);
+// console.log(calculateAllScore);
+
+// function addNewStudents(students){
+//     students.id = 5;
+//     students.name = 'Michael';
+//     students.score = 80;
+// }
+// addNewStudents(students);
+// console.log(students);
+
+// correction
+// function addNewStudents(students){
+//     const newStudent = {
+//         id: 5,
+//         name: 'Michael',
+//         score: 80
+//     }
+//     return [...students, newStudent]
+// }
+// let updatedStudent = addNewStudents(students);
+// console.log(updatedStudent);
+
+// Practice Exercise 2
+// const students = [
+//     { id: 1, name: "John", score: 75 },
+//     { id: 2, name: "Mary", score: 90 },
+//     { id: 3, name: "David", score: 45 },
+//     { id: 4, name: "Sarah", score: 85 }
+// ];
+// function addNewStudent(students){
+//     const newStudent = {
+//         id: 6,
+//         name: 'Grace',
+//         score: 95
+//     }
+//     return [...students, newStudent]
+// }
+// let updatedStudent = addNewStudent(students);
+// console.log(updatedStudent);
+
+// let studentScoreBelow70 = students.filter(function(student){
+//     return student.score < 70;
+// }).map(function(student){
+//     return student.name;
+// })
+// console.log(studentScoreBelow70);
+
+
+// diff use of map and filter
+// const numbers = [1, 2, 3, 4, 5];
+// const filtered = numbers.filter(function(number) {
+//     return number > 3;
+// });
+// const mapped = numbers.map(function(number) {
+//     return number * 2;
+// });
+// console.log(filtered);
+// console.log(mapped);
+
+// Destructuring
+// const student = {
+//     name: "John",
+//     score: 85
+// };
+
+// const { name, age = 18 } = student;
+
+// console.log(name);
+// console.log(age);
+
+// const student = {
+//     name: "Mary",
+//     score: 90,
+//     address: {
+//         city: "Lagos",
+//         country: "Nigeria"
+//     }
+// };
+// const {name, address: {city, country}} = student
+// console.log(city)
+
+// const student = {
+//     name: "John",
+//     age: 22,
+//     score: 85,
+//     department: "Computer Science"
+// };
+
+// const { name, ...otherDetails } = student;
+
+// console.log(name);
+// console.log(otherDetails);
+
+
+// Practice Exercise 3
+// const student = {
+//     id: 101,
+//     name: "Ethan",
+//     age: 21,
+//     department: "Computer Science",
+
+//     contact: {
+//         email: "ethan@example.com",
+//         city: "Lagos"
+//     },
+
+//     scores: {
+//         mathematics: 85,
+//         programming: 95,
+//         networking: 78
+//     }
+// };
+// const { name: studentName, age, department, contact:{email, city}, scores:{...scoreDetails}} = student;
+// console.log(name)
+// console.log(studentName)
+// console.log(age)
+// console.log(department)
+// console.log(email)
+// console.log(city)
+// console.log(scoreDetails)
+
+// const {name, ...remainingDetails} = student;
+// console.log(name);
+// console.log(remainingDetails);
+
+// practice exercise 4
+// const students = [
+//     {
+//         id: 1,
+//         name: "John",
+//         score: 75
+//     },
+//     {
+//         id: 2,
+//         name: "Mary",
+//         score: 90
+//     },
+//     {
+//         id: 3,
+//         name: "David",
+//         score: 45
+//     }
+// ];
+// function getStudentName(students){
+//     const {id, name, score} = students;
+//     return name;
+// }
+// let studentName = getStudentName(students[2]);
+// console.log(studentName);
+
+// function getStudentResult(students){
+//     const {id, ...otherDetails} = students;
+    // return otherDetails; //better to use {name, score} if there are still more in the object
+// }
+// let studentResult = getStudentResult(students[1]);
+// console.log(studentResult);
+
+// const allStudentName = students.map(function({name}){
+//     return name;
+// });
+// console.log(allStudentName);
+
+// practice Exercise 5
+const student = {
+    name: "Ethan",
+    age: 21,
+    score: 85
+};
+let studentCopy = {...student};
+console.log(studentCopy)
+let updatedStudent = { ...studentCopy, score: 100};
+console.log(updatedStudent)
+let updateAge = {...studentCopy, age: 25};
+console.log(updateAge)
+
+console.log(updatedStudent, studentCopy,updateAge)
