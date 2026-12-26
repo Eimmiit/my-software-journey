@@ -321,7 +321,7 @@
 // ];
 // try {
 //     console.log(students[3].id);
-    
+
 // } catch (error) {
 //     console.log(error.name);
 //     console.log(error.message);
@@ -409,7 +409,7 @@
 // }
 // function operate(a, b, callback) {
 //    return callback(a, b)
-    
+
 // }
 // const first = operate(10, 5, addition);
 // const second = operate(10, 5, multiplication);
@@ -418,3 +418,56 @@
 // console.log(first);
 // console.log(second);
 // console.log(third);
+
+// Promise
+// const myPromise = new Promise((resolve, reject) => {
+//     let paymentSuccessful = true;
+//     if (paymentSuccessful) {
+//         resolve("Payment successful!");
+//     } else {
+//         reject("Payment failed!");
+//     }
+// });
+// myPromise.then((result) => {
+//     console.log(result);
+// }).catch((error) => {
+//     console.log(error);
+// });
+
+// Practice Exercise 10
+// const studentResult = new Promise((resolve, reject) => {
+//     let score = 5;
+//     if (score >= 50){
+//         resolve("Student passed")
+//     }else{
+//         reject("student failed")
+//     }
+// })
+// studentResult.then((scoreRemark) => {
+//     console.log(scoreRemark)
+// }).catch((error) => {
+//     console.log(error)
+// })
+
+
+// const myPromise = new Promise((resolve, reject) => {
+//     console.log("Checking student...");
+
+//     resolve("Student verified!");
+
+//     console.log("Verification process ended.");
+// });
+
+// myPromise.then((result) => {
+//     console.log(result);
+// });
+
+// console.log("Other work...");
+
+// Promise.resolve(10).then((number) => {
+//     return number * 2;
+// }).then((result) => {
+//     return result + 5;
+// }).then((finalResult) => {
+//     console.log(finalResult);
+// });
