@@ -217,7 +217,7 @@
 
 // function getStudentResult(students){
 //     const {id, ...otherDetails} = students;
-    // return otherDetails; //better to use {name, score} if there are still more in the object
+// return otherDetails; //better to use {name, score} if there are still more in the object
 // }
 // let studentResult = getStudentResult(students[1]);
 // console.log(studentResult);
@@ -228,16 +228,193 @@
 // console.log(allStudentName);
 
 // practice Exercise 5
-const student = {
-    name: "Ethan",
-    age: 21,
-    score: 85
-};
-let studentCopy = {...student};
-console.log(studentCopy)
-let updatedStudent = { ...studentCopy, score: 100};
-console.log(updatedStudent)
-let updateAge = {...studentCopy, age: 25};
-console.log(updateAge)
+// const student = {
+//     name: "Ethan",
+//     age: 21,
+//     score: 85
+// };
+// let studentCopy = {...student};
+// console.log(studentCopy)
+// let updatedStudent = { ...studentCopy, score: 100};
+// console.log(updatedStudent)
+// let updateAge = {...studentCopy, age: 25};
+// console.log(updateAge)
 
-console.log(updatedStudent, studentCopy,updateAge)
+// console.log(updatedStudent, studentCopy,updateAge)
+
+// example on ...Rest
+// const student = {
+//     name: "Ethan",
+//     contact: {
+//         city: "Lagos"
+//     }
+// };
+// const studentCopy = { ...student };
+// studentCopy.contact.city = "Abuja";
+// console.log(student.contact.city);
+
+//null coalising
+// const student = {
+//     name: "Ethan"
+// };
+// console.log(student.contact?.city);
+
+// const department = student.department ?? "Not assigned";
+// console.log(department);
+
+// Practice Exercise 6
+// const student = {
+//     name: "Grace",
+//     age: 22,
+//     contact: {
+//         email: "grace@example.com"
+//     },
+//     score: 0,
+//     department: null
+// };
+// console.log(student?.city);
+// console.log(student.contact?.phone);
+
+// const city = student.city ?? "Not provided";
+// const defaultScore = student.score ?? 50;
+// console.log(defaultScore)
+// console.log(city)
+
+// understanding error
+// const student = null;
+// console.log(student.name);
+// console.log("Program completed");
+
+// Try, catch. finally
+// try {
+//     const student = null;
+//     console.log(student.name);
+// } catch (error) {
+//     console.log(error.name);
+//     console.log(error.message);
+//     console.log("Something went wrong!");
+// } finally {
+//     console.log("Program finished");
+// }
+// console.log("Program completed");
+
+// Throwing Error
+// function checkStudentAge(age) {
+//     if (age < 18) {
+//         throw new Error("Student must be at least 18");
+//     }
+//     return "Student is eligible";
+// }
+// console.log(checkStudentAge(16));
+// try {
+//     console.log(checkStudentAge(16));
+
+// } catch (error) {
+//     console.log(error.message);
+// }
+
+// Practice Exercise 7
+// const students = [
+//     { id: 1, name: "John", age: 20 },
+//     { id: 2, name: "Mary", age: 17 },
+//     { id: 3, name: "David", age: 25 }
+// ];
+// try {
+//     console.log(students[3].id);
+    
+// } catch (error) {
+//     console.log(error.name);
+//     console.log(error.message);
+//     console.log("there is nothing like such")
+// }
+// function checkStudentAge(age){
+//     if (age < 18){
+//         throw new Error('Student is underage')
+//     }
+//     return "Student is eligible"
+// }
+// try {
+//     console.log(checkStudentAge(17))
+// } catch (error) {
+//     console.log(error.message)
+// }finally{
+//     console.log('Age verification complete')
+// }
+
+// callback
+// function greet(name) {
+//     return `Hello, ${name}`;
+// }
+// function processUser(callback) {
+//     const result = callback("Ethan");
+//     console.log(result);
+// }
+// processUser(greet);
+
+// function greet() {
+//     console.log("Hello Eimmiit!");
+// }
+// function executeFunction(callback) {
+//     callback();
+// }
+// executeFunction(greet);
+
+
+// function calculate(a, b, callback) {
+//     return callback(a, b);
+// }
+// const result = calculate(10, 5, (x, y) => x * y);
+// console.log(result);
+
+// practice exercise 8
+// function sayHello(){
+//     console.log('hello')
+// }
+// function executeCallback(saySomething){
+//     saySomething();
+// }
+// executeCallback(sayHello)
+
+// function addition(a, b){
+//     console.log(a + b)
+// }
+// function subtraction(a, b){
+//     console.log(a - b)
+// }
+// function multiplication(a, b){
+//     console.log(a * b)
+// }
+// let division = function(a, b){
+//     console.log(a / b)
+// }
+// let calculateSquare = (a, b) => console.log(a**b)
+// function operate(a, b, callback){
+//     callback(a, b);
+// }
+// operate(10, 20, addition);
+// operate(50, 5, subtraction);
+// operate(8, 7, multiplication);
+// operate(10, 2, division);
+// operate(10, 4, calculateSquare);
+
+// Practice Exercise 9
+// function addition(a, b){
+//     return a + b
+// }
+//  function multiplication(a, b){
+//     return a * b
+// }
+// const subtraction = (a, b)=>{
+//     return a - b
+// }
+// function operate(a, b, callback) {
+//    return callback(a, b)
+    
+// }
+// const first = operate(10, 5, addition);
+// const second = operate(10, 5, multiplication);
+// const third = operate(10, 5, subtraction);
+
+// console.log(first);
+// console.log(second);
+// console.log(third);
