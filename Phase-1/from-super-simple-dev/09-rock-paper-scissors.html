@@ -84,11 +84,11 @@
             localStorage.setItem('score', JSON.stringify(score));
             updateScoreElement();
             document.querySelector('.js-result').innerHTML = result;
-            document.querySelector('.js-moves').innerHTML = result;
+            document.querySelector('.js-moves').innerHTML = `You ${playerMove} - ${computerMove} Computer`;
 
 
-            alert(`you picked ${playerMove} Computer picked ${computerMove}. ${result}
-Win: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`)
+//             alert(`you picked ${playerMove} Computer picked ${computerMove}. ${result}
+// Win: ${score.wins}, Losses: ${score.losses}, Ties: ${score.ties}`)
         }
 
         function updateScoreElement() {

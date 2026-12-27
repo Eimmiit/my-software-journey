@@ -471,3 +471,48 @@
 // }).then((finalResult) => {
 //     console.log(finalResult);
 // });
+
+// asyn,.. await
+// async function greet() {
+//     return "Hello, Eimmiit!";
+// }
+// greet().then((message) => {
+//     console.log(message);
+// });
+
+
+// function getStudent() {
+//     return Promise.resolve("Ethan");
+// }
+// async function displayStudent() {
+//     const student = await getStudent();
+//     console.log(student);
+// }
+// displayStudent();
+
+// async function firstTask() {
+//     console.log("Task 1");
+//     await Promise.resolve();
+//     console.log("Task 2");
+// }
+// async function secondTask() {
+//     console.log("Task 3");
+//     await Promise.resolve();
+//     console.log("Task 4");
+// }
+// firstTask();
+// secondTask();
+// console.log("Task 5");
+
+// Practice Exercise 11
+// async function checkPayment(){
+//     try {
+//         const unsuccessfulPayment = await Promise.reject("Payment Unsuccessful");
+//         console.log("Payment successful")
+//     } catch (error) {
+//         console.log(error)
+//     } finally {
+//         console.log("Payments Verification complete")
+//     }
+// }
+// checkPayment()
