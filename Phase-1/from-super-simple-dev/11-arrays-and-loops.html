@@ -6,16 +6,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arrays and loops/ Todo list</title>
 
-    <style></style>
+    <style>
+        body{
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .delete-place{
+            display: grid;
+            grid-template-columns: 100px 100px 120px;
+            gap: 10px;
+            align-items: center;
+            padding: 0px;
+        }
+        .the-input {
+            display: grid;
+            grid-template-columns: 100px 100px 120px;
+            gap: 10px;
+        }
+        .delete-button{
+            height: 20px;
+            border: none;
+            background-color: red;
+            color: white;
+        }
+        .text-btn{
+            border: none;
+            background-color: green;
+            color: white;
+        }
+    </style>
 </head>
 
 <body>
-    <input type="text" class="text-input" placeholder="Add Todo">
-    <input type="date" class="dueDate">
-    <button class="text-btn" onclick="getTextInput()">Add</button>
-    <div class="p-text">
-
+    <div class="the-input">
+        <input type="text" class="text-input" placeholder="Add Todo">
+        <input type="date" class="dueDate">
+        <button class="text-btn" onclick="getTextInput()">Add</button>
     </div>
+    <div class="p-text"></div>
 
     <script>
         const getInputText = document.querySelector('.text-input');
@@ -24,23 +52,23 @@
         const dueDateInput = document.querySelector('.dueDate');
         const dueDate = dueDateInput.value;
 
-        let inputArray = [{
-            // name: 'make eba',
-            // dueDate: '2022-12-22'
-        }];
+        let inputArray = [];
 
         function displayText() {
             let updatedHtml = '';
             for (let i = 0; i < inputArray.length; i++) {
                 let textFromArray = inputArray[i];
-                // const name = textFromArray.name;
-                // const duedate = textFromArray.dueDate;
-                const {name, duedate} = textFromArray;
+                const name = textFromArray.name;
+                const duedate = textFromArray.dueDate;
+                // const {name, dueDate} = textFromArray;
 
                 updatedHtml += `
-                <p>${textFromArray} 
+                <div class="delete-place">
+                    <p>${name} </p>
+                    <p>${duedate} </p>
                     <button onclick="inputArray.splice(${i}, 1); displayText()" class="delete-button">Delete</button> 
-                </p>`;
+                </div>
+                    `;
             }
             pText.innerHTML = updatedHtml;
         }
@@ -48,8 +76,8 @@
             inputArray.push(
                 // getInputText.value
                 {
-                    name: name,
-                    dueDate: dueDate
+                    name: getInputText.value,
+                    dueDate: dueDateInput.value
                 }
             );
             getInputText.value = '';
