@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays and loops/ Todo list</title>
+
+    <style></style>
+</head>
+
+<body>
+    <input type="text" class="text-input" placeholder="Add Todo">
+    <input type="date" class="dueDate">
+    <button class="text-btn" onclick="getTextInput()">Add</button>
+    <div class="p-text">
+
+    </div>
+
+    <script>
+        const getInputText = document.querySelector('.text-input');
+        const btnText = document.querySelector('.text-btn');
+        const pText = document.querySelector('.p-text');
+        const dueDateInput = document.querySelector('.dueDate');
+        const dueDate = dueDateInput.value;
+
+        let inputArray = [{
+            // name: 'make eba',
+            // dueDate: '2022-12-22'
+        }];
+
+        function displayText() {
+            let updatedHtml = '';
+            for (let i = 0; i < inputArray.length; i++) {
+                let textFromArray = inputArray[i];
+                // const name = textFromArray.name;
+                // const duedate = textFromArray.dueDate;
+                const {name, duedate} = textFromArray;
+
+                updatedHtml += `
+                <p>${textFromArray} 
+                    <button onclick="inputArray.splice(${i}, 1); displayText()" class="delete-button">Delete</button> 
+                </p>`;
+            }
+            pText.innerHTML = updatedHtml;
+        }
+        function getTextInput() {
+            inputArray.push(
+                // getInputText.value
+                {
+                    name: name,
+                    dueDate: dueDate
+                }
+            );
+            getInputText.value = '';
+
+            displayText();
+        }
+    </script>
+</body>
+
+</html>

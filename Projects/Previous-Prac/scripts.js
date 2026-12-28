@@ -516,3 +516,81 @@
 //     }
 // }
 // checkPayment()
+
+// Practice Exercise 12
+// if,... else
+// let hour = 19;
+// if (hour >= 6 && hour < 12)
+//     console.log('good morning')
+// else if(hour >= 12 && hour <  18)
+//     console.log('good afternoon')
+// else
+//     console.log('good evening')
+
+// Loops
+// for (let i = 0; i < 20; i++) {
+//     console.log('Hello World', i);
+//     if (i === 15)
+//         console.log('we are here');
+// }
+
+// Template literal
+// let name = 'John';
+// let mailingList = 
+// `Hi ${name},
+// Thanks for joining the mailing list
+// Regards
+// Eimmiit,....`
+// console.log(mailingList);
+
+// Factory functions
+// function createCircle(radius) {
+//     let rad = {
+//         radius,
+//             draw(){
+//             console.log(`draw ${radius} init`);
+//         }
+//     }
+//     return rad;
+// }
+// let circle1 = createCircle(1);
+// console.log(circle1)
+// circle1.draw()
+// let circle2 = createCircle(2);
+// console.log(circle2)
+// circle2.draw()
+
+// constructor function
+// function Circle(radius){
+//     this.radius = radius;
+//     this.draw = function(){
+//         console.log(`draw ${this.radius} init`)
+//     }
+// }
+// let circle1 = new Circle(2);
+// circle1.draw()
+
+
+const foo = 1;
+let output = "Output: ";
+switch (foo) {
+  case 0:
+    output += "So ";
+  case 1:
+    output += "What ";
+    output += "Is ";
+  case 2:
+    output += "Your ";
+  case 3:
+    output += "Name";
+  case 4:
+    output += "?";
+    console.log(output);
+    break;
+  case 5:
+    output += "!";
+    console.log(output);
+    break;
+  default:
+    console.log("Please pick a number from 0 to 5!");
+}
