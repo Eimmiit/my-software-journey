@@ -1956,3 +1956,10 @@
 // display(bigResult)
 // Mine own ==== wrong
 
+function formatNaira(amount) {
+    return new Intl.NumberFormat('en-NG', {
+        style: 'currency',
+        currency: 'NGN'
+    }).format(amount);
+}
+console.log(typeof(formatNaira(2000)))

@@ -306,33 +306,129 @@
 
 
 // working Exercise 2
-const employees = [
+// const employees = [
+//     {
+//         id: 1,
+//         name: "David",
+//         department: "Engineering",
+//         salary: 250000,
+//         bonus: 30000
+//     },
+//     {
+//         id: 2,
+//         name: "Sarah",
+//         department: "Marketing",
+//         salary: 180000,
+//         bonus: 20000
+//     },
+//     {
+//         id: 3,
+//         name: "John",
+//         department: "Engineering",
+//         salary: 220000,
+//         bonus: 25000
+//     },
+//     {
+//         id: 4,
+//         name: "Mary",
+//         department: "HR",
+//         salary: 200000,
+//         bonus: 15000
+//     }
+// ];
+
+// function getEmployeeDetails(employee) {
+
+//     let anEmployeeDetails = employees.find(function (anEmployee) {
+//         return anEmployee.name === employee;
+//     })
+
+//     if (!anEmployeeDetails) {
+//         return null;
+//     }
+//     return anEmployeeDetails;
+// }
+// console.log(getEmployeeDetails('D\vid'))
+
+// function getGrossSalary(employee) {
+    // let employeeDetails = ''
+    // for (let i = 0; i < employees.length; i++) {
+    //     if (employees[i].name === employee) {
+    //         employeeDetails = employees[i]
+    //     }
+    // else{
+    //     return `Can't find the ${employee} details`
+    // }
+    // }
+    // let employeeDetails = getEmployeeDetails(employee)
+    // if (!employeeDetails) {
+    //     return null
+    // }
+    // return employeeDetails.salary + employeeDetails.bonus
+    // return employeeDetails.salary + employeeDetails.bonus;
+// }
+// console.log(getGrossSalary('David'));
+
+// function getNetSalary(employee) {
+//     if (!getGrossSalary(employee)) {
+//         return null
+//     } else {
+//         let netSalary = getGrossSalary(employee) - 5000;
+//         return netSalary;
+//     }
+// }
+// console.log(getNetSalary('David'))
+
+// function getEmployeeSalary(employee) {
+//     return `
+//         Employee: ${employee}
+//         Department: ${getEmployeeDetails(employee).department}
+
+//         Basic Salary: ${getEmployeeDetails(employee).salary}
+//         Bonus: ${getEmployeeDetails(employee).bonus}
+//         Gross Salary: ${getGrossSalary(employee)}
+//         Deduction: ₦5,000
+
+//         Net Salary: ${getNetSalary(employee)}
+//     `
+// }
+// console.log(getEmployeeSalary('David'))
+
+//  Working Exercise 3
+const products = [
     {
         id: 1,
-        name: "David",
-        department: "Engineering",
-        salary: 250000,
-        bonus: 30000
+        name: "Laptop",
+        category: "Electronics",
+        price: 750000,
+        quantity: 5
     },
     {
         id: 2,
-        name: "Sarah",
-        department: "Marketing",
-        salary: 180000,
-        bonus: 20000
+        name: "Mouse",
+        category: "Accessories",
+        price: 12000,
+        quantity: 20
     },
     {
         id: 3,
-        name: "John",
-        department: "Engineering",
-        salary: 220000,
-        bonus: 25000
+        name: "Keyboard",
+        category: "Accessories",
+        price: 25000,
+        quantity: 0
     },
     {
         id: 4,
-        name: "Mary",
-        department: "HR",
-        salary: 200000,
-        bonus: 15000
+        name: "Monitor",
+        category: "Electronics",
+        price: 180000,
+        quantity: 8
+    },
+    {
+        id: 5,
+        name: "USB Cable",
+        category: "Accessories",
+        price: 5000,
+        quantity: 2
     }
 ];
