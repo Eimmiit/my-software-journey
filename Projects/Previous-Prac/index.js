@@ -504,93 +504,137 @@
 
 
 // Working Exercise 4
-const expenses = [
-    { id: 1, title: "Food", category: "Feeding", amount: 5000 },
-    { id: 2, title: "Transport", category: "Movement", amount: 3000 },
-    { id: 3, title: "Internet", category: "Utilities", amount: 10000 },
-    { id: 4, title: "Lunch", category: "Feeding", amount: 4000 },
-    { id: 5, title: "Electricity", category: "Utilities", amount: 7000 },
-    { id: 6, title: "Bus fare", category: "Movement", amount: 2000 }
-];
+// const expenses = [
+//     { id: 1, title: "Food", category: "Feeding", amount: 5000 },
+//     { id: 2, title: "Transport", category: "Movement", amount: 3000 },
+//     { id: 3, title: "Internet", category: "Utilities", amount: 10000 },
+//     { id: 4, title: "Lunch", category: "Feeding", amount: 4000 },
+//     { id: 5, title: "Electricity", category: "Utilities", amount: 7000 },
+//     { id: 6, title: "Bus fare", category: "Movement", amount: 2000 }
+// ];
 
 // find an expense by title
-function getExpense(expenseTitle) {
-    let expenseT = expenses.find(function (expense) {
-        return expense.title === expenseTitle;
-    });
-    if (!expenseT) {
-        return 'Not available'
-    };
-    return expenseT;
-};
-console.log(getExpense('Bus fare'));
+// function getExpense(expenseTitle) {
+//     let expenseT = expenses.find(function (expense) {
+//         return expense.title === expenseTitle;
+//     });
+//     if (!expenseT) {
+//         return 'Not available'
+//     };
+//     return expenseT;
+// };
+// console.log(getExpense('Bus fare'));
 
 // calculate all expenses
-function getTotalExpenses() {
-    return expenses.reduce(function (startingVal, { amount }) {
-        return startingVal + amount;
-    }, 0);
-};
-console.log(getTotalExpenses());
+// function getTotalExpenses() {
+//     return expenses.reduce(function (startingVal, { amount }) {
+//         return startingVal + amount;
+//     }, 0);
+// };
+// console.log(getTotalExpenses());
 
 // get expenses in a category
-function getExpensesByCategory(category) {
-    let expenseByCategory = expenses.filter(function (expense) {
-        return expense.category === category;
-    });
-    if (expenseByCategory.length < 1) {
-        return 'Cant find category'
-    }
-    return expenseByCategory;
-};
-console.log(getExpensesByCategory('Movement'));
+// function getExpensesByCategory(category) {
+//     let expenseByCategory = expenses.filter(function (expense) {
+//         return expense.category === category;
+//     });
+//     if (expenseByCategory.length < 1) {
+//         return 'Cant find category'
+//     }
+//     return expenseByCategory;
+// };
+// console.log(getExpensesByCategory('Movement'));
 
 // find the most expensive transaction
-function getHighestExpense() {
-    if (expenses.length === 0) return null;
+// function getHighestExpense() {
+//     if (expenses.length === 0) return null;
 
-    return expenses.reduce(function (highest, expense) {
-        if (expense.amount > highest.amount) {
-            return expense;
-        }
-        return highest;
-    }, expenses[0]);
-};
-console.log(getHighestExpense())
+//     return expenses.reduce(function (highest, expense) {
+//         if (expense.amount > highest.amount) {
+//             return expense;
+//         }
+//         return highest;
+//     }, expenses[0]);
+// };
+// console.log(getHighestExpense())
 
 // Calculate average expense
-function getAverageExpense() {
-    if (expenses.length === 0) return 0;
+// function getAverageExpense() {
+//     if (expenses.length === 0) return 0;
 
-    return getTotalExpenses() / expenses.length;
-}
-console.log(getAverageExpense())
+//     return getTotalExpenses() / expenses.length;
+// }
+// console.log(getAverageExpense())
 
 // Generate a readable summary
-function getExpenseReport() {
-    if (expenses.length === 0) {
-        return "No expenses recorded.";
-    }
+// function getExpenseReport() {
+//     if (expenses.length === 0) {
+//         return "No expenses recorded.";
+//     }
 
-    function calculateTotalCategoryExpenses(expensesByCategory) {
-        return getExpensesByCategory(expensesByCategory).reduce(function (startingVal, { amount }) {
-            return startingVal + amount;
-        }, 0)
-    };
-    function formatNaira(amount) {
-        return new Intl.NumberFormat('en-NG', {
-            style: 'currency',
-            currency: 'NGN'
-        }).format(amount);
-    }
+//     function calculateTotalCategoryExpenses(expensesByCategory) {
+//         return getExpensesByCategory(expensesByCategory).reduce(function (startingVal, { amount }) {
+//             return startingVal + amount;
+//         }, 0)
+//     };
+//     function formatNaira(amount) {
+//         return new Intl.NumberFormat('en-NG', {
+//             style: 'currency',
+//             currency: 'NGN'
+//         }).format(amount);
+//     }
     // console.log(calculateTotalCategoryExpenses('Movement'))
-    return `
-        Total expenses: ${formatNaira(getTotalExpenses())}
-        Feeding: ${formatNaira(calculateTotalCategoryExpenses("Feeding"))}
-        Movement: ${formatNaira(calculateTotalCategoryExpenses("Movement"))}
-        Utilities: ${formatNaira(calculateTotalCategoryExpenses("Utilities"))}
-        Highest expense: ${getHighestExpense().title}, ${formatNaira(getHighestExpense().amount)}
-        Average expense: approximately ${formatNaira(getAverageExpense().toFixed(2))}
-    `
+//     return `
+//         Total expenses: ${formatNaira(getTotalExpenses())}
+//         Feeding: ${formatNaira(calculateTotalCategoryExpenses("Feeding"))}
+//         Movement: ${formatNaira(calculateTotalCategoryExpenses("Movement"))}
+//         Utilities: ${formatNaira(calculateTotalCategoryExpenses("Utilities"))}
+//         Highest expense: ${getHighestExpense().title}, ${formatNaira(getHighestExpense().amount)}
+//         Average expense: approximately ${formatNaira(getAverageExpense().toFixed(2))}
+//     `
+// }
+// console.log(getExpenseReport());
+
+
+// Working Exercise 5
+const contacts = [
+    { id: 1, name: "David", phone: "08012345678", email: "david@example.com" },
+    { id: 2, name: "Sarah", phone: "08023456789", email: "sarah@example.com" },
+    { id: 3, name: "John", phone: "08034567890", email: "john@example.com" },
+    { id: 4, name: "Mary", phone: "08045678901", email: "mary@example.com" }
+];
+
+// find a contact by id
+function getContact(id){
+    return contacts.find(function(contact){
+        return contact.id === id;
+    });
+};
+// console.log(getContact(4))
+
+function createNewContact(){
+    const newContact = {};
+    newContact.id = 3;
+    let idAlreadyAvailable = contacts.some(contact =>{
+        return contact.id === newContact.id;
+    });
+    if(idAlreadyAvailable){
+        return null;
+    }
+    newContact.name = "sunday";
+    newContact.phone = "09126726781";
+    newContact.email = "sunday@example.com"
+
+    return newContact;
 }
-console.log(getExpenseReport());
+// console.log(createNewContact())
+
+// Add a new contact
+function addContact(contact){
+    if(!contact){  
+        return contacts;
+    }
+    contacts.push(contact)
+    return contacts;
+};
+console.log(addContact(createNewContact()))
