@@ -351,21 +351,21 @@
 // console.log(getEmployeeDetails('D\vid'))
 
 // function getGrossSalary(employee) {
-    // let employeeDetails = ''
-    // for (let i = 0; i < employees.length; i++) {
-    //     if (employees[i].name === employee) {
-    //         employeeDetails = employees[i]
-    //     }
-    // else{
-    //     return `Can't find the ${employee} details`
-    // }
-    // }
-    // let employeeDetails = getEmployeeDetails(employee)
-    // if (!employeeDetails) {
-    //     return null
-    // }
-    // return employeeDetails.salary + employeeDetails.bonus
-    // return employeeDetails.salary + employeeDetails.bonus;
+// let employeeDetails = ''
+// for (let i = 0; i < employees.length; i++) {
+//     if (employees[i].name === employee) {
+//         employeeDetails = employees[i]
+//     }
+// else{
+//     return `Can't find the ${employee} details`
+// }
+// }
+// let employeeDetails = getEmployeeDetails(employee)
+// if (!employeeDetails) {
+//     return null
+// }
+// return employeeDetails.salary + employeeDetails.bonus
+// return employeeDetails.salary + employeeDetails.bonus;
 // }
 // console.log(getGrossSalary('David'));
 
@@ -395,40 +395,202 @@
 // console.log(getEmployeeSalary('David'))
 
 //  Working Exercise 3
-const products = [
-    {
-        id: 1,
-        name: "Laptop",
-        category: "Electronics",
-        price: 750000,
-        quantity: 5
-    },
-    {
-        id: 2,
-        name: "Mouse",
-        category: "Accessories",
-        price: 12000,
-        quantity: 20
-    },
-    {
-        id: 3,
-        name: "Keyboard",
-        category: "Accessories",
-        price: 25000,
-        quantity: 0
-    },
-    {
-        id: 4,
-        name: "Monitor",
-        category: "Electronics",
-        price: 180000,
-        quantity: 8
-    },
-    {
-        id: 5,
-        name: "USB Cable",
-        category: "Accessories",
-        price: 5000,
-        quantity: 2
-    }
+// const products = [
+//     {
+//         id: 1,
+//         name: "Laptop",
+//         category: "Electronics",
+//         price: 750000,
+//         quantity: 5
+//     },
+//     {
+//         id: 2,
+//         name: "Mouse",
+//         category: "Accessories",
+//         price: 12000,
+//         quantity: 20
+//     },
+//     {
+//         id: 3,
+//         name: "Keyboard",
+//         category: "Accessories",
+//         price: 25000,
+//         quantity: 0
+//     },
+//     {
+//         id: 4,
+//         name: "Monitor",
+//         category: "Electronics",
+//         price: 180000,
+//         quantity: 8
+//     },
+//     {
+//         id: 5,
+//         name: "USB Cable",
+//         category: "Accessories",
+//         price: 5000,
+//         quantity: 2
+//     }
+// ];
+
+// find a product by name
+// function getProduct(productName) {
+//     let gottenProduct = products.find(function (product) {
+//         return product.name === productName;
+//     });
+
+//     if (!gottenProduct) {
+//         return 'This products is not available';
+//     }
+//     return gottenProduct;
+// };
+// console.log(getProduct('Monitor'));
+
+// Return products with stocks above zero
+// function getAvailableProducts() {
+//     return products.filter(function ({ quantity }) {
+//         if (quantity >= 1) {
+//             return quantity;
+//         };
+//     });
+// }
+// console.log(getAvailableProducts())
+
+// Return products with zero quantity
+// function getOutOfStockProducts() {
+//     return products.filter(function ({ quantity }) {
+//         return quantity === 0;
+//     });
+// }
+// console.log(getOutOfStockProducts());
+
+// Calculate total value of all stock
+// function getTotalInventoryValue() {
+//     return getAvailableProducts().map(function (product) {
+//         return product.price * product.quantity;
+//     }).reduce(function (startingVal, product) {
+//         return startingVal + product;
+//     }, 0);
+
+// return products.reduce(function (total, product) {
+//     return total + (product.price * product.quantity);
+// }, 0);
+
+// return products.forEach(function(product){
+//     console.log(`${product.name} = ${product.price * product.quantity}`)
+// })
+// };
+// console.log(getTotalInventoryValue())
+
+// // Return products with quantity below 5
+// function getLowStockProducts() {
+//     return products.filter(function ({ quantity }) {
+//         return quantity < 5;
+//     })
+// }
+// console.log(getLowStockProducts())
+
+// Readable report
+// function getInventoryReport() {
+//     return `
+//         Available products: ${getAvailableProducts().length}
+//         Out-of-stock products: ${getOutOfStockProducts().length}
+//         Low-stock products: ${getLowStockProducts().length}
+//         Total inventory value: ${getTotalInventoryValue()}
+//     `
+// }
+// console.log(getInventoryReport());
+
+
+
+// Working Exercise 4
+const expenses = [
+    { id: 1, title: "Food", category: "Feeding", amount: 5000 },
+    { id: 2, title: "Transport", category: "Movement", amount: 3000 },
+    { id: 3, title: "Internet", category: "Utilities", amount: 10000 },
+    { id: 4, title: "Lunch", category: "Feeding", amount: 4000 },
+    { id: 5, title: "Electricity", category: "Utilities", amount: 7000 },
+    { id: 6, title: "Bus fare", category: "Movement", amount: 2000 }
 ];
+
+// find an expense by title
+function getExpense(expenseTitle) {
+    let expenseT = expenses.find(function (expense) {
+        return expense.title === expenseTitle;
+    });
+    if (!expenseT) {
+        return 'Not available'
+    };
+    return expenseT;
+};
+console.log(getExpense('Bus fare'));
+
+// calculate all expenses
+function getTotalExpenses() {
+    return expenses.reduce(function (startingVal, { amount }) {
+        return startingVal + amount;
+    }, 0);
+};
+console.log(getTotalExpenses());
+
+// get expenses in a category
+function getExpensesByCategory(category) {
+    let expenseByCategory = expenses.filter(function (expense) {
+        return expense.category === category;
+    });
+    if (expenseByCategory.length < 1) {
+        return 'Cant find category'
+    }
+    return expenseByCategory;
+};
+console.log(getExpensesByCategory('Movement'));
+
+// find the most expensive transaction
+function getHighestExpense() {
+    if (expenses.length === 0) return null;
+
+    return expenses.reduce(function (highest, expense) {
+        if (expense.amount > highest.amount) {
+            return expense;
+        }
+        return highest;
+    }, expenses[0]);
+};
+console.log(getHighestExpense())
+
+// Calculate average expense
+function getAverageExpense() {
+    if (expenses.length === 0) return 0;
+
+    return getTotalExpenses() / expenses.length;
+}
+console.log(getAverageExpense())
+
+// Generate a readable summary
+function getExpenseReport() {
+    if (expenses.length === 0) {
+        return "No expenses recorded.";
+    }
+
+    function calculateTotalCategoryExpenses(expensesByCategory) {
+        return getExpensesByCategory(expensesByCategory).reduce(function (startingVal, { amount }) {
+            return startingVal + amount;
+        }, 0)
+    };
+    function formatNaira(amount) {
+        return new Intl.NumberFormat('en-NG', {
+            style: 'currency',
+            currency: 'NGN'
+        }).format(amount);
+    }
+    // console.log(calculateTotalCategoryExpenses('Movement'))
+    return `
+        Total expenses: ${formatNaira(getTotalExpenses())}
+        Feeding: ${formatNaira(calculateTotalCategoryExpenses("Feeding"))}
+        Movement: ${formatNaira(calculateTotalCategoryExpenses("Movement"))}
+        Utilities: ${formatNaira(calculateTotalCategoryExpenses("Utilities"))}
+        Highest expense: ${getHighestExpense().title}, ${formatNaira(getHighestExpense().amount)}
+        Average expense: approximately ${formatNaira(getAverageExpense().toFixed(2))}
+    `
+}
+console.log(getExpenseReport());
