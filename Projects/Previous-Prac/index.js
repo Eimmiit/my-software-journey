@@ -583,7 +583,7 @@
 //             currency: 'NGN'
 //         }).format(amount);
 //     }
-    // console.log(calculateTotalCategoryExpenses('Movement'))
+// console.log(calculateTotalCategoryExpenses('Movement'))
 //     return `
 //         Total expenses: ${formatNaira(getTotalExpenses())}
 //         Feeding: ${formatNaira(calculateTotalCategoryExpenses("Feeding"))}
@@ -597,44 +597,139 @@
 
 
 // Working Exercise 5
-const contacts = [
-    { id: 1, name: "David", phone: "08012345678", email: "david@example.com" },
-    { id: 2, name: "Sarah", phone: "08023456789", email: "sarah@example.com" },
-    { id: 3, name: "John", phone: "08034567890", email: "john@example.com" },
-    { id: 4, name: "Mary", phone: "08045678901", email: "mary@example.com" }
-];
+// const contacts = [
+//     { id: 1, name: "David", phone: "08012345678", email: "david@example.com" },
+//     { id: 2, name: "Sarah", phone: "08023456789", email: "sarah@example.com" },
+//     { id: 3, name: "John", phone: "08034567890", email: "john@example.com" },
+//     { id: 4, name: "Mary", phone: "08045678901", email: "mary@example.com" }
+// ];
 
 // find a contact by id
-function getContact(id){
-    return contacts.find(function(contact){
-        return contact.id === id;
-    });
-};
+// function getContact(id) {
+//     return contacts.find(function (contact) {
+//         return contact.id === id;
+//     });
+// };
 // console.log(getContact(4))
 
-function createNewContact(){
-    const newContact = {};
-    newContact.id = 3;
-    let idAlreadyAvailable = contacts.some(contact =>{
-        return contact.id === newContact.id;
-    });
-    if(idAlreadyAvailable){
-        return null;
-    }
-    newContact.name = "sunday";
-    newContact.phone = "09126726781";
-    newContact.email = "sunday@example.com"
+// function createNewContact() {
+//     const newContact = {};
+//     newContact.id = 5;
+//     let idAlreadyAvailable = contacts.some(contact => {
+//         return contact.id === newContact.id;
+//     });
+//     if (idAlreadyAvailable) {
+//         return null;
+//     }
+//     newContact.name = "Sunday";
+//     newContact.phone = "09126726781";
+//     newContact.email = "sunday@example.com";
+
+    // tutor answer
+    // newContact = {
+    //     id: 5,
+    //     name: "Sunday",
+    //     phone: "09126726781",
+    //     email: "sunday@example.com"
+    // }
 
     return newContact;
-}
-// console.log(createNewContact())
+// }
+console.log(createNewContact())
 
 // Add a new contact
-function addContact(contact){
-    if(!contact){  
-        return contacts;
-    }
-    contacts.push(contact)
-    return contacts;
-};
-console.log(addContact(createNewContact()))
+// function addContact(contact) {
+//     if (!contact) {
+//         return contacts;
+//     }
+//     contacts.push(contact)
+//     return contacts;
+
+    // tutor answer
+    // if (!contact || contacts.some(item => item.id === contact.id)) {
+    //     return false;
+    // }
+    // contacts.push(contact);
+    // return true;
+// };
+console.log(addContact(createNewContact()));
+
+// Update an existing contact
+// function detailsForUpdate() {
+//     const contactForUpdate = {
+//         name: 'Dejo',
+//         phone: '09222381313',
+//         email: 'Dejo@example.com'
+//     };
+//     return contactForUpdate;
+// }
+// console.log(detailsForUpdate())
+
+// function updateContact(id, updatedDetails) {
+//     let contactFind = contacts.find(function (contact) {
+//         return contact.id === id;
+//     })
+//     if (!contactFind) {
+//         return "Id Never exist";
+//     }
+
+//     for (let i = 0; i < contacts.length; i++){
+//       if (contacts[i].id === id){
+//         contacts[i] = { id, ...updatedDetails };
+//         return contacts;
+//       }
+//     }
+
+    // const index = contacts.findIndex(contact => contact.id === id);
+    // if (index === -1) return false;
+    // contacts[index] = {
+    //     ...contacts[index],
+    //     ...updatedDetails
+    // };
+    // return true;
+// }
+// console.log(updateContact(3, detailsForUpdate()))
+
+// Delete a contact
+// function deleteContact(id) {
+//     let contactFind = contacts.find(function (contact) {
+//         return contact.id === id;
+//     })
+//     if (!contactFind) {
+//         return "Id Never exist already";
+//     }
+
+//     for (let i = 0; i < contacts.length; i++) {
+//         if (contacts[i].id === id) {
+//             contacts.splice(i, 1)
+//         }
+//     }
+//     return contacts
+
+    // tutor answer
+//      const index = contacts.findIndex(contact => contact.id === id);
+//     if (index === -1) return false;
+//     contacts.splice(index, 1);
+//     return true;
+// }
+// console.log(deleteContact(8));
+
+// search contact by name
+// function searchContacts(searchTerm) {
+//     let CapitalizeSearch = searchTerm.charAt(0).toUpperCase() + searchTerm.slice(1)
+//     let searchByName = contacts.filter(function (contact) {
+//         return contact.name === CapitalizeSearch;
+//     });
+//     if (searchByName.length === 0) {
+//         return "cant find the name you searched for"
+//     }
+//     return searchByName;
+// }
+// console.log(searchContacts('mary'))
+
+// Return all contacts
+// function getAllContacts() {
+//     return contacts;
+// }
+// console.log(getAllContacts())
+
