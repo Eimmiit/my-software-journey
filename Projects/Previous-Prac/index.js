@@ -625,17 +625,17 @@
 //     newContact.phone = "09126726781";
 //     newContact.email = "sunday@example.com";
 
-    // tutor answer
-    // newContact = {
-    //     id: 5,
-    //     name: "Sunday",
-    //     phone: "09126726781",
-    //     email: "sunday@example.com"
-    // }
-
-    return newContact;
+// tutor answer
+// newContact = {
+//     id: 5,
+//     name: "Sunday",
+//     phone: "09126726781",
+//     email: "sunday@example.com"
 // }
-console.log(createNewContact())
+
+// return newContact;
+// }
+// console.log(createNewContact())
 
 // Add a new contact
 // function addContact(contact) {
@@ -645,14 +645,14 @@ console.log(createNewContact())
 //     contacts.push(contact)
 //     return contacts;
 
-    // tutor answer
-    // if (!contact || contacts.some(item => item.id === contact.id)) {
-    //     return false;
-    // }
-    // contacts.push(contact);
-    // return true;
+// tutor answer
+// if (!contact || contacts.some(item => item.id === contact.id)) {
+//     return false;
+// }
+// contacts.push(contact);
+// return true;
 // };
-console.log(addContact(createNewContact()));
+// console.log(addContact(createNewContact()));
 
 // Update an existing contact
 // function detailsForUpdate() {
@@ -680,13 +680,14 @@ console.log(addContact(createNewContact()));
 //       }
 //     }
 
-    // const index = contacts.findIndex(contact => contact.id === id);
-    // if (index === -1) return false;
-    // contacts[index] = {
-    //     ...contacts[index],
-    //     ...updatedDetails
-    // };
-    // return true;
+// tutor answer
+// const index = contacts.findIndex(contact => contact.id === id);
+// if (index === -1) return false;
+// contacts[index] = {
+//     ...contacts[index],
+//     ...updatedDetails
+// };
+// return true;
 // }
 // console.log(updateContact(3, detailsForUpdate()))
 
@@ -706,7 +707,7 @@ console.log(addContact(createNewContact()));
 //     }
 //     return contacts
 
-    // tutor answer
+// tutor answer
 //      const index = contacts.findIndex(contact => contact.id === id);
 //     if (index === -1) return false;
 //     contacts.splice(index, 1);
@@ -732,4 +733,119 @@ console.log(addContact(createNewContact()));
 //     return contacts;
 // }
 // console.log(getAllContacts())
+
+
+// working exercise 6
+const tasks = [
+    { id: 1, title: "Study JavaScript", priority: "High", completed: false },
+    { id: 2, title: "Read documentation", priority: "Medium", completed: true },
+    { id: 3, title: "Build a project", priority: "High", completed: false },
+    { id: 4, title: "Review Git", priority: "Low", completed: false },
+    { id: 5, title: "Practise CSS", priority: "Medium", completed: true }
+];
+
+// Find a task by id
+function getTask(id) {
+    let taskFinded = []
+    for (let i = 0; i < tasks.length; i++) {
+        if (tasks[i].id === id) {
+            taskFinded.push(tasks[i]);
+        }
+    }
+    if (taskFinded.length === 0) {
+        return "cannot find the id you are looking for"
+    }
+    return taskFinded;
+
+    // let taskFinded = tasks.find(function (task) {
+    //     return task.id === id;
+    // });
+    // if (!taskFinded) {
+    //     return "cannot find the id you are looking for"
+    // }
+    // return taskFinded;
+}
+console.log(getTask(5))
+
+// add a new task
+function addTask(task) {
+    let taskCheck = tasks.some(unitTask => {
+        return unitTask.id === task.id;
+    })
+    if(!taskCheck){
+        tasks.push(task);
+        return tasks
+    }
+    return "Task id already exist";
+
+}
+let taskToAdd = { id: 6, title: 'Learn Stock', priority: 'High', completed: false }
+console.log(addTask(taskToAdd))
+
+// mark a task as completed
+function completeTask(id) {
+    const idIndex = tasks.findIndex(task => {
+        return task.id === id;
+    })
+    tasks[idIndex] = {
+        ...tasks[idIndex], completed: true
+    }
+    return tasks;
+}
+console.log(completeTask(1))
+
+// delete a task
+function deleteTask(id) {
+    // const getTaskIndex = tasks.findIndex(task => {
+    //     return task.id === id;
+    // });
+    // tasks.splice(getTaskIndex, 1);
+    // return tasks;
+
+    for (let i = 0; i < tasks.length; i++){
+        if(tasks[i].id === id){
+            tasks.splice(i, 1);
+        }
+    }
+    return tasks;
+}
+console.log(deleteTask(1));
+
+// return completed task
+function getCompletedTasks() {
+    return tasks.filter(({ completed }) => {
+        return completed === true;
+    })
+}
+console.log(getCompletedTasks())
+
+// return incomplete task
+function getPendingTasks() {
+    return tasks.filter(({ completed }) => {
+        // return !completed;
+        // or
+        return completed !== true;
+    })
+}
+console.log(getPendingTasks())
+
+// sort high - medium - low
+function sortTasksByPriority() {
+    return tasks.sort(function(a, b){
+        return a.priority.localeCompare(b.priority);
+    })
+}
+console.log(sortTasksByPriority())
+
+// return a summary of a task statistics
+function getTaskSummary() {
+    return `
+    Tasks Completed: ${getCompletedTasks().length}
+    Task Pending: ${getPendingTasks().length}
+    All Tasks: ${tasks.length}
+    `
+}
+console.log(getTaskSummary())
+
+
 
