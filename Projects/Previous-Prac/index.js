@@ -736,26 +736,26 @@
 
 
 // working exercise 6
-const tasks = [
-    { id: 1, title: "Study JavaScript", priority: "High", completed: false },
-    { id: 2, title: "Read documentation", priority: "Medium", completed: true },
-    { id: 3, title: "Build a project", priority: "High", completed: false },
-    { id: 4, title: "Review Git", priority: "Low", completed: false },
-    { id: 5, title: "Practise CSS", priority: "Medium", completed: true }
-];
+// const tasks = [
+//     { id: 1, title: "Study JavaScript", priority: "High", completed: false },
+//     { id: 2, title: "Read documentation", priority: "Medium", completed: true },
+//     { id: 3, title: "Build a project", priority: "High", completed: false },
+//     { id: 4, title: "Review Git", priority: "Low", completed: false },
+//     { id: 5, title: "Practise CSS", priority: "Medium", completed: true }
+// ];
 
 // Find a task by id
-function getTask(id) {
-    let taskFinded = []
-    for (let i = 0; i < tasks.length; i++) {
-        if (tasks[i].id === id) {
-            taskFinded.push(tasks[i]);
-        }
-    }
-    if (taskFinded.length === 0) {
-        return "cannot find the id you are looking for"
-    }
-    return taskFinded;
+// function getTask(id) {
+//     let taskFinded = []
+//     for (let i = 0; i < tasks.length; i++) {
+//         if (tasks[i].id === id) {
+//             taskFinded.push(tasks[i]);
+//         }
+//     }
+//     if (taskFinded.length === 0) {
+//         return "cannot find the id you are looking for"
+//     }
+//     return taskFinded;
 
     // let taskFinded = tasks.find(function (task) {
     //     return task.id === id;
@@ -764,88 +764,119 @@ function getTask(id) {
     //     return "cannot find the id you are looking for"
     // }
     // return taskFinded;
-}
-console.log(getTask(5))
+
+    // tutor answer
+    // return tasks.find(task => task.id === id) || null;
+// }
+// console.log(getTask(5))
 
 // add a new task
-function addTask(task) {
-    let taskCheck = tasks.some(unitTask => {
-        return unitTask.id === task.id;
-    })
-    if(!taskCheck){
-        tasks.push(task);
-        return tasks
-    }
-    return "Task id already exist";
+// function addTask(task) {
+//     let taskCheck = tasks.some(unitTask => {
+//         return unitTask.id === task.id;
+//     })
+//     if(!taskCheck){
+//         tasks.push(task);
+//         return tasks
+//     }
+//     return "Task id already exist";
 
-}
-let taskToAdd = { id: 6, title: 'Learn Stock', priority: 'High', completed: false }
-console.log(addTask(taskToAdd))
+// }
+// let taskToAdd = { id: 6, title: 'Learn Stock', priority: 'High', completed: false }
+// console.log(addTask(taskToAdd))
 
 // mark a task as completed
-function completeTask(id) {
-    const idIndex = tasks.findIndex(task => {
-        return task.id === id;
-    })
-    tasks[idIndex] = {
-        ...tasks[idIndex], completed: true
-    }
-    return tasks;
-}
-console.log(completeTask(1))
+// function completeTask(id) {
+//     const idIndex = tasks.findIndex(task => {
+//         return task.id === id;
+//     })
+
+    // if (idIndex === -1) return false; //tutor answer
+
+//     tasks[idIndex] = {
+//         ...tasks[idIndex], completed: true
+//     }
+//     return tasks;
+// }
+// console.log(completeTask(1))
 
 // delete a task
-function deleteTask(id) {
+// function deleteTask(id) {
     // const getTaskIndex = tasks.findIndex(task => {
     //     return task.id === id;
     // });
+
+    // if (index === -1) return false; //tutor answer
+
     // tasks.splice(getTaskIndex, 1);
     // return tasks;
 
-    for (let i = 0; i < tasks.length; i++){
-        if(tasks[i].id === id){
-            tasks.splice(i, 1);
-        }
-    }
-    return tasks;
-}
-console.log(deleteTask(1));
+//     for (let i = 0; i < tasks.length; i++){
+//         if(tasks[i].id === id){
+//             tasks.splice(i, 1);
+//         }
+//     }
+//     return tasks;
+// }
+// console.log(deleteTask(1));
 
 // return completed task
-function getCompletedTasks() {
-    return tasks.filter(({ completed }) => {
-        return completed === true;
-    })
-}
-console.log(getCompletedTasks())
+// function getCompletedTasks() {
+//     return tasks.filter(({ completed }) => {
+//         return completed === true;
+//     })
+
+    // return tasks.filter(task => task.completed); simplified tutor answer
+// }
+// console.log(getCompletedTasks())
 
 // return incomplete task
-function getPendingTasks() {
-    return tasks.filter(({ completed }) => {
+// function getPendingTasks() {
+//     return tasks.filter(({ completed }) => {
         // return !completed;
         // or
-        return completed !== true;
-    })
-}
-console.log(getPendingTasks())
+        // return completed !== true;
+
+        // return tasks.filter(task => !task.completed); //tutor answer simplified
+//     })
+// }
+// console.log(getPendingTasks())
 
 // sort high - medium - low
-function sortTasksByPriority() {
-    return tasks.sort(function(a, b){
-        return a.priority.localeCompare(b.priority);
-    })
-}
-console.log(sortTasksByPriority())
+// function sortTasksByPriority() {
+    // return tasks.sort(function(a, b){
+    //     return a.priority.localeCompare(b.priority);
+    // })
+
+    // tutor answer
+//     const priorityOrder = {
+//         High: 1,
+//         Medium: 2,
+//         Low: 3
+//     };
+//     return tasks.sort(function(a, b) {
+//         return priorityOrder[a.priority] - priorityOrder[b.priority];
+//     });
+// }
+// console.log(sortTasksByPriority())
 
 // return a summary of a task statistics
-function getTaskSummary() {
-    return `
-    Tasks Completed: ${getCompletedTasks().length}
-    Task Pending: ${getPendingTasks().length}
-    All Tasks: ${tasks.length}
-    `
-}
-console.log(getTaskSummary())
+// function getTaskSummary() {
+//     return `
+//     Tasks Completed: ${getCompletedTasks().length}
+//     Task Pending: ${getPendingTasks().length}
+//     All Tasks: ${tasks.length}
+//     `
+// }
+// console.log(getTaskSummary())
 
 
+// working exercise 7
+const products = [
+    { id: 1, name: "Laptop", price: 750000 },
+    { id: 2, name: "Mouse", price: 12000 },
+    { id: 3, name: "Keyboard", price: 25000 },
+    { id: 4, name: "Monitor", price: 180000 }
+];
 
+let cart = [];
